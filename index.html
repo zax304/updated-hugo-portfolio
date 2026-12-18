@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HUGO builds clean, modern websites for businesses and independent brands.">
+  <meta name="theme-color" content="#0b0d12">
+  <title>HUGO — Web Developer</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #121620;
+      --surface-2: #171d29;
+      --text: #f4f6fb;
+      --muted: #9aa4b5;
+      --line: rgba(255,255,255,.10);
+      --accent: #8aa8ff;
+      --accent-2: #b7c8ff;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 80% 0%, rgba(75,105,190,.14), transparent 35rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    .nav {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(16px);
+      background: rgba(11,13,18,.78);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { height: 74px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { font-size: 1.15rem; font-weight: 850; letter-spacing: .18em; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta, .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(138,168,255,.45);
+      background: rgba(138,168,255,.12);
+      color: var(--text); border-radius: 999px;
+      padding: 11px 18px; font-weight: 650; transition: .2s ease;
+    }
+    .nav-cta:hover, .button:hover { transform: translateY(-2px); background: rgba(138,168,255,.22); }
+    .menu-btn { display: none; background: none; color: var(--text); border: 0; font-size: 1.5rem; cursor: pointer; }
+    .hero { min-height: 690px; display: grid; align-items: center; padding: 100px 0 110px; }
+    .eyebrow { color: var(--accent-2); text-transform: uppercase; letter-spacing: .18em; font-size: .76rem; font-weight: 750; }
+    h1 { font-size: clamp(3.2rem, 8vw, 6.7rem); line-height: .98; letter-spacing: -.065em; margin: 22px 0; max-width: 850px; }
+    h1 .soft { color: var(--muted); }
+    .hero-copy { max-width: 610px; color: var(--muted); font-size: 1.13rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .button.primary { background: var(--accent); color: #0b1020; border-color: var(--accent); }
+    .button.secondary { background: transparent; border-color: var(--line); }
+    .hero-foot { display: flex; gap: 30px; flex-wrap: wrap; margin-top: 72px; color: var(--muted); font-size: .84rem; }
+    .hero-foot strong { color: var(--text); display: block; font-size: .98rem; }
+    section { padding: 100px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 38px; }
+    h2 { margin: 8px 0 0; font-size: clamp(2rem, 4vw, 3.4rem); letter-spacing: -.05em; line-height: 1.08; }
+    .section-note { max-width: 390px; color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 60px; align-items: start; }
+    .about-text { color: var(--muted); font-size: 1.08rem; max-width: 650px; }
+    .about-text strong { color: var(--text); font-weight: 650; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .skill { border: 1px solid var(--line); background: rgba(255,255,255,.025); color: #c8d0df; border-radius: 999px; padding: 8px 13px; font-size: .84rem; }
+    .about-card { padding: 28px; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(138,168,255,.10), rgba(255,255,255,.025)); border-radius: 20px; }
+    .about-card h3 { margin: 0 0 10px; font-size: 1.2rem; }
+    .about-card p { color: var(--muted); margin: 0; }
+    .project-list {
+  display: grid;
+  gap: 24px;
+}
+    .project-card { overflow: hidden; border: 1px solid var(--line); background: var(--surface); border-radius: 22px; }
+    .project-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding: 24px;
+      background: linear-gradient(135deg, rgba(138,168,255,.08), rgba(255,255,255,.015));
+    }
+    .gallery-item {
+      min-width: 0;
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #f3f4f6;
+    }
+    .gallery-item a {
+      display: grid;
+      place-items: center;
+      min-height: 220px;
+      padding: 10px;
+      overflow: hidden;
+    }
+    .gallery-item img {
+      display: block;
+      width: 100%;
+      height: 240px;
+      object-fit: contain;
+      transition: transform .25s ease;
+    }
+    .gallery-item a:hover img { transform: scale(1.025); }
+    .gallery-item figcaption {
+      padding: 10px 13px;
+      color: #d6dbea;
+      background: var(--surface-2);
+      border-top: 1px solid var(--line);
+      font-size: .8rem;
+    }
+    .project-info { padding: 30px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
+    .project-info h3 { margin: 0 0 8px; font-size: 1.5rem; }
+    .project-info p { color: var(--muted); margin: 0; max-width: 700px; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .project-tags span { font-size: .75rem; color: var(--accent-2); background: rgba(138,168,255,.09); border-radius: 999px; padding: 5px 10px; }
+    .project-link { white-space: nowrap; }
+    .contact-box { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 42px; border-radius: 22px; border: 1px solid rgba(138,168,255,.25); background: linear-gradient(120deg, rgba(138,168,255,.13), rgba(255,255,255,.025)); }
+    .contact-box h2 { max-width: 620px; }
+    .contact-box p { color: var(--muted); margin-bottom: 0; }
+    footer { padding: 28px 0; color: var(--muted); font-size: .84rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 760px) {
+      .wrap { width: min(var(--max), calc(100% - 32px)); }
+      .nav-inner { height: 66px; }
+      .menu-btn { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: 66px; left: 0; right: 0;
+        padding: 20px; background: #10141d; border-bottom: 1px solid var(--line);
+        flex-direction: column; align-items: stretch; gap: 18px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-cta { text-align: center; }
+      .hero { min-height: auto; padding: 100px 0 75px; }
+      .hero-foot { margin-top: 52px; gap: 22px; }
+      section { padding: 76px 0; }
+      .section-head { display: block; }
+      .section-note { margin-top: 16px; }
+      .about-grid { grid-template-columns: 1fr; gap: 28px; }
+      .project-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px; gap: 12px; }
+      .gallery-item a { min-height: 190px; }
+      .gallery-item img { height: 210px; }
+      .project-info { grid-template-columns: 1fr; padding: 23px; }
+      .project-link { justify-self: start; }
+      .contact-box { display: block; padding: 28px; }
+      .contact-box .button { margin-top: 24px; }
+    }
+    @media (max-width: 480px) {
+      .project-gallery { grid-template-columns: 1fr; }
+      .gallery-item a { min-height: 220px; }
+      .gallery-item img { height: 260px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home" aria-label="HUGO home">HUGO<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="#contact">Let's talk ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home" style="border-top:0">
+      <div class="wrap">
+        <div class="eyebrow">Independent web developer</div>
+        <h1>Building websites<br><span class="soft">that work for</span> people.</h1>
+        <p class="hero-copy">I create clean, practical websites that help businesses show what they offer, reach customers and make it easier to get things done.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#work">Explore my work ↘</a>
+          <a class="button secondary" href="#contact">Get in touch</a>
+        </div>
+        <div class="hero-foot">
+          <div><strong>Web design</strong>Clear, modern layouts</div>
+          <div><strong>Development</strong>Responsive front-end builds</div>
+          <div><strong>Based in</strong>Nigeria · Working online</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">A little about me</div><h2>Simple ideas.<br>Thoughtful execution.</h2></div>
+          <p class="section-note">Good websites should look considered, feel easy to use and solve a real problem. That's the standard I aim for.</p>
+        </div>
+        <div class="about-grid reveal">
+          <div>
+            <p class="about-text">I'm Hugo, an independent web developer focused on building useful websites for small businesses and growing brands. I enjoy taking an idea from a rough brief to a working website, with attention to the details that make the experience feel complete.</p>
+            <p class="about-text">My current focus is <strong>responsive websites, product catalogues and straightforward customer journeys</strong>.</p>
+            <div class="skill-list">
+              <span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">JavaScript</span><span class="skill">Responsive design</span><span class="skill">Google Sheets integration</span>
+            </div>
+          </div>
+          <aside class="about-card">
+            <h3>What I value</h3>
+            <p>Clarity over clutter. Useful features over unnecessary effects. And websites that work just as well on a phone as they do on a computer.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">Selected work</div><h2>Featured projects.</h2></div>
+          <p class="section-note">Two storefront concepts demonstrating different approaches to online retail and customer experience.</p>
+        </div>
+        <div class="project-list">
+        <article class="project-card reveal">
+          <div class="project-gallery" aria-label="Screenshots of the clothing store website">
+            <figure class="gallery-item">
+              <a href="images/1.PNG" target="_blank" rel="noopener noreferrer" aria-label="Open clothing store screenshot 1 in a new tab">
+                <img src="images/1.PNG" alt="Clothing store website screenshot 1" loading="lazy">
+              </a>
+              <figcaption>Store screenshot 01</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <a href="images/2.PNG" target="_blank" rel="noopener noreferrer" aria-label="Open clothing store screenshot 2 in a new tab">
+                <img src="images/2.PNG" alt="Clothing store website screenshot 2" loading="lazy">
+              </a>
+              <figcaption>Store screenshot 02</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <a href="images/3.PNG" target="_blank" rel="noopener noreferrer" aria-label="Open clothing store screenshot 3 in a new tab">
+                <img src="images/3.PNG" alt="Clothing store website screenshot 3" loading="lazy">
+              </a>
+              <figcaption>Store screenshot 03</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <a href="images/4.PNG" target="_blank" rel="noopener noreferrer" aria-label="Open clothing store screenshot 4 in a new tab">
+                <img src="images/4.PNG" alt="Clothing store website screenshot 4" loading="lazy">
+              </a>
+              <figcaption>Store screenshot 04</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <a href="images/5.PNG" target="_blank" rel="noopener noreferrer" aria-label="Open clothing store screenshot 5 in a new tab">
+                <img src="images/5.PNG" alt="Clothing store website screenshot 5" loading="lazy">
+              </a>
+              <figcaption>Store screenshot 05</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <a href="images/6.PNG" target="_blank" rel="noopener noreferrer" aria-label="Open clothing store screenshot 6 in a new tab">
+                <img src="images/6.PNG" alt="Clothing store website screenshot 6" loading="lazy">
+              </a>
+              <figcaption>Store screenshot 06</figcaption>
+            </figure>
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>Clothing Store Catalogue</h3>
+              <p>A responsive storefront concept with a product catalogue managed through Google Sheets, live price and stock data, a shopping cart and WhatsApp-based ordering.</p>
+              <div class="project-tags"><span>HTML & CSS</span><span>JavaScript</span><span>Google Sheets</span><span>Apps Script</span><span>WhatsApp ordering</span></div>
+            </div>
+           <a class="button secondary project-link"
+              href="https://zax304.github.io/FORME/"
+              target="_blank"
+              rel="noopener noreferrer">
+               View Live Storefront ↗
+            </a>
+          </div>
+        </article>
+         <!-- NOIRÉ PROJECT -->
+        <article class="project-card reveal">
+          <div class="project-info">
+            <div>
+              <h3>NOIRÉ Boutique</h3>
+              <p>
+                An editorial-style clothing boutique featuring product
+                browsing, category filters, product details, size and
+                colour selection, a shopping cart and WhatsApp checkout.
+              </p>
+
+              <div class="project-tags">
+                <span>HTML & CSS</span>
+                <span>JavaScript</span>
+                <span>Responsive design</span>
+                <span>Shopping cart</span>
+                <span>WhatsApp checkout</span>
+              </div>
+            </div>
+
+            <a class="button secondary project-link"
+               href="https://zax304.github.io/NOIRE/"
+               target="_blank"
+               rel="noopener noreferrer">
+              View Live Boutique ↗
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+      </div>
+    </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-box reveal">
+          <div>
+            <div class="eyebrow">Have a project in mind?</div>
+            <h2>Let's make something useful.</h2>
+            <p>Tell me a little about your business and what you'd like your website to do.</p>
+          </div>
+          <!-- Replace the email below with your own before publishing. -->
+          <a class="button primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=hugowebdev101%40gmail.com&su=Website%20project%20enquiry" target="_blank" rel="noopener noreferrer">Email me ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> HUGO. Built with care.</span>
+      <span>Web design & development</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.textContent = isOpen ? '×' : '☰';
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.textContent = '☰';
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
+  </script>
+</body>
+</html>
